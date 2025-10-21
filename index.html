@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Renewable Energy Portfolio — Activities 1–3</title>
+  <style>
+    :root {
+      --bg: #f7f9f9;
+      --sidebar: #0d1f1b;
+      --sidebar-text: #d3e0dd;
+      --topbar: #0f2b26;
+      --accent: #22c55e;
+      --card: #ffffff;
+      --muted: #556b6a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      background: var(--bg);
+      color: #0f172a;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      min-height: 100vh;
+    }
+    /* Left sidebar for Activities */
+    aside {
+      background: var(--sidebar);
+      color: var(--sidebar-text);
+      padding: 24px 18px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+    .brand { color:#fff; font-weight: 800; font-size: 18px; margin-bottom: 8px; }
+    .sub { color:#b6cbc7; font-size: 12px; margin-bottom: 18px; }
+    nav a {
+      display: block;
+      padding: 12px 10px;
+      color: var(--sidebar-text);
+      text-decoration: none;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    nav a.active, nav a:hover { background: rgba(34, 197, 94, 0.18); color: #eafff9; }
+
+    /* Top navbar buttons (like your screenshot) */
+    .topbar {
+  position: fixed;
+  left: 260px;
+  right: 0;
+  top: 0;
+  z-index: 100;
+  background: var(--topbar);
+  padding: 10px 22px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+    .tabs {
+      display: flex; gap: 26px; align-items: center;
+    }
+    .tab {
+      color: #d9f2ea; text-decoration: none; font-weight: 700;
+      padding: 10px 14px; border-radius: 14px;
+      transition: background .2s, color .2s;
+    }
+    .tab.active, .tab:hover { background: rgba(255,255,255,.08); color: #ffffff; }
+
+    main {
+  padding: 24px 36px;
+  margin-top: 72px;       /* space under fixed topbar */
+  background: var(--bg);  /* ensure light background */
+  min-height: 100vh;
+}
+    header h1 { margin: 12px 0 6px; font-size: 24px; }
+    header p { margin: 0 0 16px; color: var(--muted); }
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 10px 25px rgba(16,24,40,0.06);
+      margin-bottom: 22px;
+    }
+    .diagram, .hero {
+  display: block;
+  width: 100%;
+  max-width: 450px;   /* default max for diagrams/heroes */
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background:#fff;
+}
+
+/* center and reduce the three vertical block diagrams */
+img.diagram[src$="tidal_power_vertical.png"],
+img.diagram[src$="biomass_biogas_vertical.png"],
+img.diagram[src$="otec_vertical.png"] {
+  max-width: 260px;   /* smaller size */
+  width: auto;
+  display: block;
+  margin: 18px auto;  /* center horizontally and add vertical spacing */
+  box-shadow: none;
+}
+
+    .grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .section-title { font-size: 20px; margin: 0 0 6px; }
+    .pill { display:inline-block; padding:4px 10px; border-radius:999px; background:#dcfce7; color:#166534; font-size:12px; margin-left:8px; }
+    .split { display:grid; grid-template-columns: 1fr; gap: 12px; }
+    ul.kv { margin:6px 0 0 0; padding-left: 18px; }
+    ul.kv > li { margin: 6px 0; }
+    @media (max-width: 900px) {
+      body { grid-template-columns: 1fr; }
+      aside { position: static; height:auto; }
+      .topbar {
+  position: fixed;
+  left: 260px;
+  right: 0;
+  top: 0;
+  z-index: 100;
+  background: var(--topbar);
+  padding: 10px 22px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+    }
+  </style>
+</head>
+<body>
+  <aside>
+    <div class="brand">My Renewable Portfolio</div>
+    <div class="sub">Click an activity, then use top buttons to jump to each part.</div>
+    <nav>
+      <a href="#activity1" id="link-1">Activity 1 — Tidal</a>
+      <a href="#activity2" id="link-2">Activity 2 — Biomass</a>
+      <a href="#activity3" id="link-3">Activity 3 — OTEC</a>
+    </nav>
+  </aside>
+
+  <!-- Top navbar -->
+  <div class="topbar">
+    <div class="tabs">
+  <a class="tab" id="t-about" href="#activity1-about">About Energy</a>
+  <a class="tab" id="t-diagram" href="#activity1-diagram">Diagram</a>
+  <a class="tab" id="t-details" href="#activity1-details">Details</a>
+</div>
+  </div>
+
+  <main>
+    <header id="home">
+      <h1>Renewable Energy — Design Portfolio</h1>
+    </header>
+
+    <!-- Activity 1 -->
+    <section class="card" id="activity1">
+      <h2 class="section-title">Activity 1: Prepare the architecture of a tidal power plant suitable for a coastal village.</h2>
+
+      <!-- About Energy / Web Image -->
+      <div id="activity1-about" class="split">
+        <img class="hero" src="assets/tidal_web_user.png" alt="Tidal power web image placeholder" />
+        <div><h3>About Energy (Web Image)</h3><p>This image illustrates a small tidal barrage at an estuary mouth, showing how a basin fills on the flood tide and discharges through turbines on the ebb. Key visual cues include sluice gates for directional control and low‑head turbines embedded in the barrage. Such arrangements prioritize predictable generation windows synchronized to the lunar cycle and often incorporate fish passages and debris screens to minimize ecological impact. The coastal civil structure can also provide secondary benefits like flood protection and navigation control. Use a photo or schematic that clearly shows basin, gates, and turbine housings to help the viewer connect the physical layout with the generation cycle.
+</p></div>
+      </div>
+
+      <!-- Block Diagram -->
+      <div class="split" id="activity1-diagram">
+        <img class="diagram" src="assets/tidal_power_vertical.png" alt="Tidal Block Diagram" />
+        <div><h3>Block Diagram (Explanation)</h3><p>The block diagram sequences water from the tidal basin through screened intake and sluice gates to a low‑head turbine. Mechanical shaft power passes via coupling/gearbox to a generator; a converter conditions output before the transformer steps voltage for intertie. Protection and SCADA oversee safe operation. Auxiliary blocks highlight environmental monitoring and scheduled O&amp;M. The linear top‑to‑bottom layout avoids line crossings while keeping intake, conversion, and grid sections visually distinct for quick comprehension in reports or viva explanations.
+</p></div>
+      </div>
+
+      <!-- Structured bullets -->
+      <div class="grid" id="activity1-details">
+        <h3>Source → Conversion → Output → Relevance</h3>
+        <ul class="kv">
+          <li><strong>Source of energy:</strong> Predictable tidal cycles driven by lunar–solar gravity; suitable estuary or basin provides hydraulic head with controllable gates.</li>
+          <li><strong>Conversion process:</strong> Incoming tide fills basin; on ebb, water passes screened intake → sluice gates → low‑head turbine; shaft power → generator → conditioned and stepped‑up for intertie with SCADA protection.</li>
+          <li><strong>Output/utilization:</strong> Dispatchable, forecastable electricity into local microgrid; can align generation windows with storage charging and critical village loads.</li>
+          <li><strong>Real‑world relevance:</strong> Robust civil structures offer decades‑long service; low visual impact at shoreline; can integrate fish passages and debris management to minimize ecological effects.</li>
+               </ul>
+        <h4 style="margin-top:10px;">Sources / Further Reading</h4>
+        <ul class="kv">
+          <li>IEA Ocean Energy basics — tidal range & stream overview.</li>
+          <li>NREL Marine Hydrokinetics background (turbines, PTO).</li>
+          <li>UK Tidal Barrage case studies (Swansea proposals).</li>
+        </ul>
+               
+        <h4 style="margin-top:10px;">Sources / Further Reading</h4>
+        <ul class="kv">
+          <li>IEA Ocean Energy basics — tidal range & stream overview.</li><li>NREL Marine Hydrokinetics technical background (turbines, PTO).</li><li>UK Tidal Barrage case studies (Swansea proposals, lessons learned).</li>
+        </ul>
+    
+      </div>
+
+      <div id="sustain"></div>
+    </section>
+
+    <!-- Activity 2 -->
+    <section class="card" id="activity2">
+      <h2 class="section-title">Activity 2: Design a biomass‑based biogas generation system for a dairy farm handling 100 cattle.</h2>
+
+      <div class="split" id="activity2-about">
+        <img class="hero" src="assets/biomass_web_user.png" alt="Biomass biogas web image placeholder" />
+        <div><h3>About Energy (Web Image)</h3><p>This image should depict a farm‑scale anaerobic digester system: manure reception, slurry mixing, a sealed digester tank, gas holder dome, and a biogas engine‑generator container. Labels for H₂S scrubbing and moisture removal convey that raw gas needs cleanup before engine use. If available, choose a picture from a dairy installation so readers can relate scale (piping, pumps, agitators) to the daily manure volume from ~100 cattle. A clear photo builds intuition around equipment spacing, safety clearances, and the short, gravity‑friendly path from barns to the digester.
+</p></div>
+      </div>
+
+      <div class="split" id="activity2-diagram">
+        <img class="diagram" src="assets/biomass_biogas_vertical.png" alt="Biogas Block Diagram" />
+        <div><h3>Block Diagram (Explanation)</h3><p>The diagram follows manure through collection, mixing, grit removal, and into a mesophilic digester. Biogas flows to storage, is pressure‑regulated, desulfurized, and dried before fueling a biogas genset connected to a farm microgrid. A branch serves direct thermal loads, and digestate is separated into compostable solids and liquid fertilizer for fields. The vertical flow keeps gas and by‑product lines distinct, which helps when discussing safety elements like flame arrestors and relief valves.
+</p></div>
+      </div>
+
+      <div class="grid" id="activity2-details">
+        <h3>Source → Conversion → Output → Relevance</h3>
+        <ul class="kv">
+          <li><strong>Source of energy:</strong> Continuous supply of organic waste (fresh dairy manure) providing locally available chemical energy in volatile solids.</li>
+          <li><strong>Conversion process:</strong> Pre‑mix and grit removal → mesophilic anaerobic digestion (35–38 °C) → biogas storage → pressure regulation → H₂S removal & drying → engine‑generator with optional heat recovery.</li>
+          <li><strong>Output/utilization:</strong> Electricity and usable heat for barns, chillers, or water heating; branch gas for cooking; digestate to compost and liquid fertilizer for fields.</li>
+          <li><strong>Real‑world relevance:</strong> Cuts methane and odor emissions, offsets purchased power and fertilizers, improves hygiene, and may unlock carbon credits or feed‑in revenues.</li>
+               </ul>
+        <h4 style="margin-top:10px;">Sources / Further Reading</h4>
+        <ul class="kv">
+          <li>FAO Biogas Handbook — farm‑scale digestion guidelines.</li>
+          <li>NREL Biogas to Energy — cleaning and engine integration notes.</li>
+          <li>EPA AgSTAR — US dairy digester case studies and sizing.</li>
+        </ul>
+               
+      </div>
+    </section>
+
+    <!-- Activity 3 -->
+    <section class="card" id="activity3">
+      <h2 class="section-title">Activity 3: Develop the block diagram of an Ocean Thermal Energy Conversion (OTEC) system for electricity production and freshwater generation.</h2>
+
+      <div class="split" id="activity3-about">
+        <img class="hero" src="assets/otec_web_user.png" alt="OTEC web image placeholder" />
+        <div><h3>About Energy (Web Image)</h3><p>Select an OTEC schematic that contrasts warm surface water with cold deep‑ocean intake via a vertical pipe. The best graphics show the closed‑cycle loop using a low‑boiling working fluid (e.g., ammonia): evaporator, turbine‑generator, condenser, and pump. Some images also illustrate co‑located desalination that uses condenser heat for flash evaporation. Prefer diagrams from island or tropical settings so viewers understand siting constraints and why OTEC is attractive where the temperature gradient is year‑round.
+</p></div>
+      </div>
+
+      <div class="split" id="activity3-diagram">
+        <img class="diagram" src="assets/otec_vertical.png" alt="OTEC Block Diagram" />
+        <div><h3>Block Diagram (Explanation)</h3><p>The diagram organizes four loops: warm seawater to the evaporator, closed working‑fluid power loop through turbine‑generator and back via pump, cold deep seawater to the condenser, and a desalination branch taking low‑grade heat from the condenser to freshwater storage. The transformer handles grid intertie. A vertical layout clarifies loop interactions and reduces line overlaps, useful for oral exams where you must trace each energy path quickly.
+</p></div>
+      </div>
+
+      <div class="grid" id="activity3-details">
+        <h3>Source → Conversion → Output → Relevance</h3>
+        <ul class="kv">
+          <li><strong>Source of energy:</strong> Year‑round temperature gradient between warm surface seawater (~25–30 °C) and cold deep seawater (~4–8 °C) in tropical belts.</li>
+          <li><strong>Conversion process:</strong> Warm loop vaporizes low‑boiling working fluid in evaporator → turbine‑generator → condenser cooled by deep water → pump returns liquid; condenser heat drives flash desalination to fresh water.</li>
+          <li><strong>Output/utilization:</strong> Baseload electricity to grid plus potable water to storage; by‑products can include seawater air‑conditioning or aquaculture cooling.</li>
+          <li><strong>Real‑world relevance:</strong> Strategic fit for islands lacking fresh water and fuel; high CAPEX but modular platforms can combine energy + water + cooling for better economics.</li>
+               </ul>
+        <h4 style="margin-top:10px;">Sources / Further Reading</h4>
+        <ul class="kv">
+          <li>U.S. DOE OTEC primer — closed‑cycle fundamentals.</li>
+          <li>Lockheed Martin OTEC concept studies — platform layouts.</li>
+          <li>Hawaii OTEC experiments — performance and lessons learned.</li>
+        </ul>
+               
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Left sidebar active state
+    function setLeftActive() {
+      const hash = window.location.hash || "#activity1";
+      document.querySelectorAll("aside nav a").forEach(a => a.classList.remove("active"));
+      if (hash.includes("activity1")) document.getElementById("link-1").classList.add("active");
+      if (hash.includes("activity2")) document.getElementById("link-2").classList.add("active");
+      if (hash.includes("activity3")) document.getElementById("link-3").classList.add("active");
+    }
+    window.addEventListener("hashchange", setLeftActive);
+    window.addEventListener("load", setLeftActive);
+
+    
+    // Determine current activity in view and retarget top tabs accordingly
+    const activitySections = [
+      {id:'activity1', about:'#activity1-about', diagram:'#activity1-diagram', details:'#activity1-details'},
+      {id:'activity2', about:'#activity2-about', diagram:'#activity2-diagram', details:'#activity2-details'},
+      {id:'activity3', about:'#activity3-about', diagram:'#activity3-diagram', details:'#activity3-details'}
+    ];
+
+    function retargetTabs() {
+      // Find the activity whose top is closest but not greater than scroll position
+      let current = activitySections[0];
+      const scrollY = window.scrollY + 120; // account for topbar
+      for (const a of activitySections) {
+        const el = document.getElementById(a.id);
+        if (!el) continue;
+        const top = el.getBoundingClientRect().top + window.scrollY;
+        if (scrollY >= top) current = a;
+      }
+      document.getElementById('t-about').setAttribute('href', '#' + current.about.replace('#',''));
+      document.getElementById('t-diagram').setAttribute('href', '#' + current.diagram.replace('#',''));
+      document.getElementById('t-details').setAttribute('href', '#' + current.details.replace('#',''));
+    }
+    window.addEventListener('scroll', retargetTabs, { passive: true });
+    window.addEventListener('load', retargetTabs);
+
+// Top tabs active state based on nearest anchor in view
+    const tabMap = [
+      ["t-home","#home"],
+      ["t-about","#about"],
+      ["t-sources","#sources"],
+      ["t-stats","#stats"],
+      ["t-sustain","#sustain"]
+    ];
+    function setTopActive() {
+      const scrollY = window.scrollY;
+      let current = "t-home";
+      for (const [id, sel] of tabMap) {
+        const el = document.querySelector(sel);
+        if (!el) continue;
+        const top = el.getBoundingClientRect().top + window.scrollY - 120;
+        if (scrollY >= top) current = id;
+      }
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      const act = document.getElementById(current);
+      if (act) act.classList.add("active");
+    }
+    window.addEventListener("scroll", setTopActive, { passive: true });
+    window.addEventListener("load", setTopActive);
+  </script>
+</body>
+</html>
